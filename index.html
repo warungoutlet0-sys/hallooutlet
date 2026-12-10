@@ -39,6 +39,26 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; }
 .food-card-hover:hover { transform: translateY(-6px); }
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 5px; }
+@media print {
+  body * { visibility: hidden !important; }
+  #receipt-print-area, #receipt-print-area * { visibility: visible !important; }
+  #receipt-print-area {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    color: #111 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  #receipt-print-area .receipt-muted { color: #444 !important; }
+  #receipt-print-area .receipt-line { border-color: #999 !important; }
+  #receipt-print-area img.receipt-thumb { display: none !important; }
+  .no-print { display: none !important; }
+}
 </style>
 </head>
 
@@ -100,9 +120,9 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; }
         <a href="#menu" class="px-7 py-4 rounded-full bg-gradient-to-r from-red-700 to-amber-600 font-bold text-center">
           <i class="fa-solid fa-utensils mr-2"></i>Lihat Menu
         </a>
-        <button onclick="pesanWhatsAppLangsung()" class="px-7 py-4 rounded-full bg-zinc-800 border border-zinc-700 font-bold">
-          <i class="fa-brands fa-whatsapp text-green-400 mr-2"></i>Hubungi WhatsApp
-        </button>
+        <a href="#menu" class="px-7 py-4 rounded-full bg-zinc-800 border border-zinc-700 font-bold text-center">
+          <i class="fa-solid fa-bag-shopping text-amber-400 mr-2"></i>Pesan Online
+        </a>
       </div>
       <div class="grid grid-cols-3 gap-4 mt-10 border-t border-zinc-800 pt-6">
         <div><b class="block text-2xl text-amber-400">100%</b><span class="text-xs text-gray-400">Cita Rasa</span></div>
@@ -160,7 +180,7 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; }
     <div class="text-center max-w-2xl mx-auto mb-10">
       <p class="text-amber-400 uppercase tracking-widest text-sm font-bold">Pilihan Spesial</p>
       <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Menu Kuliner Favorit</h2>
-      <p class="text-gray-400 mt-3">Pilih menu, tambahkan ke keranjang, lalu kirim pesanan langsung melalui WhatsApp.</p>
+      <p class="text-gray-400 mt-3">Pilih menu, masukkan ke keranjang, lanjutkan checkout, lalu selesaikan proses pembayaran dan dapatkan struk pesanan Anda.</p>
     </div>
 
     <div class="flex flex-wrap gap-2 justify-center mb-10">
@@ -197,12 +217,11 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; }
       </article>
       <article class="p-6 bg-zinc-800 rounded-2xl">
         <div class="text-amber-400 mb-4">★★★★★</div>
-        <p class="text-gray-300 italic">"Dimsum goreng cocok buat camilan sore. Pesan melalui WhatsApp juga praktis."</p>
+        <p class="text-gray-300 italic">"Dimsum goreng cocok buat camilan sore. Pemesanan online jadi lebih praktis."</p>
         <p class="font-bold mt-5">Nurr</p>
         <p class="text-gray-400 text-xs mt-1">Pelanggan</p>
       </article>
     </div>
-    <p class="text-center text-xs text-gray-500 mt-6">Silakan sesuaikan testimoni dengan ulasan pelanggan yang sebenarnya.</p>
   </div>
 </section>
 
@@ -212,7 +231,7 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; }
     <div>
       <p class="text-amber-400 uppercase tracking-widest text-sm font-bold">Kunjungi Outlet Kami</p>
       <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-3">Informasi & Lokasi Warung</h2>
-      <p class="text-gray-300 mt-4">Silakan datang langsung atau hubungi kami melalui WhatsApp untuk menanyakan pesanan.</p>
+      <p class="text-gray-300 mt-4">Silakan datang langsung ke outlet atau lakukan pemesanan melalui website ini.</p>
 
       <div class="space-y-4 mt-7">
         <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 flex gap-4">
@@ -230,11 +249,11 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; }
           </div>
         </div>
         <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 flex gap-4">
-          <i class="fa-brands fa-whatsapp text-green-400 text-xl mt-1"></i>
+          <i class="fa-solid fa-receipt text-amber-400 text-xl mt-1"></i>
           <div>
-            <h3 class="font-bold">WhatsApp Pemesanan</h3>
-            <p class="text-gray-400 text-sm mt-1">+62 822-9144-1675</p>
-            <a href="https://wa.me/6282291441675" target="_blank" rel="noopener noreferrer" class="inline-block text-green-400 text-sm mt-2 hover:underline">Chat WhatsApp sekarang →</a>
+            <h3 class="font-bold">Pemesanan Online</h3>
+            <p class="text-gray-400 text-sm mt-1">Pilih menu, tentukan layanan, lakukan pembayaran via QRIS atau Tunai di kasir, dan cetak struk langsung melalui website.</p>
+            <a href="#menu" class="inline-block text-amber-400 text-sm mt-2 hover:underline">Mulai pesan sekarang →</a>
           </div>
         </div>
       </div>
@@ -258,8 +277,8 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; }
   <div class="max-w-7xl mx-auto px-4 text-center">
     <h3 class="font-bold text-lg">Warung Outlet Harry Bin Arba'i</h3>
     <p class="text-gray-500 text-xs mt-2">© 2026 Harry Bin Arba'i. Hak Cipta Dilindungi.</p>
-    <a href="https://wa.me/6282291441675" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-green-400">
-      <i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp Kami
+    <a href="#menu" class="inline-block mt-4 text-amber-400 hover:text-amber-300">
+      <i class="fa-solid fa-bag-shopping mr-2"></i>Pesan Online
     </a>
   </div>
 </footer>
@@ -277,52 +296,175 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; }
 <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-3">
   <div class="bg-zinc-900 border border-zinc-700 rounded-3xl w-full max-w-lg overflow-hidden flex flex-col max-h-[94vh]">
     <div class="p-5 border-b border-zinc-800 flex justify-between items-center">
-      <h3 class="text-lg font-bold"><i class="fa-solid fa-basket-shopping text-amber-400 mr-2"></i>Keranjang Pesanan</h3>
+      <div>
+        <p class="text-xs uppercase tracking-widest text-amber-400">Tahap 1 dari 3</p>
+        <h3 class="text-lg font-bold"><i class="fa-solid fa-basket-shopping text-amber-400 mr-2"></i>Keranjang Pesanan</h3>
+      </div>
       <button onclick="toggleCartModal()" class="text-2xl text-gray-400" aria-label="Tutup keranjang">&times;</button>
     </div>
-
     <div id="cart-items-container" class="p-5 overflow-y-auto flex-1 space-y-3"></div>
-
     <div class="p-5 border-t border-zinc-800 space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label for="order-name" class="block text-xs text-gray-400 mb-1">Nama Pemesan</label>
-          <input id="order-name" type="text" placeholder="Nama Anda" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl p-3 text-sm">
-        </div>
-        <div>
-          <label for="order-type" class="block text-xs text-gray-400 mb-1">Jenis Layanan</label>
-          <select id="order-type" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl p-3 text-sm">
-            <option value="Makan di Tempat">Makan di Tempat</option>
-            <option value="Bungkus">Bungkus</option>
-            <option value="Pesan Antar">Pesan Antar</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label for="order-note" class="block text-xs text-gray-400 mb-1">Catatan Tambahan</label>
-        <textarea id="order-note" rows="2" placeholder="Contoh: pedas level 2, tanpa es..." class="w-full bg-zinc-800 border border-zinc-700 rounded-xl p-3 text-sm"></textarea>
-      </div>
-
-      <div class="flex items-center justify-between border-t border-zinc-800 pt-3">
-        <span class="text-gray-400">Total Pembayaran</span>
+      <div class="flex items-center justify-between">
+        <span class="text-gray-400">Subtotal</span>
         <strong id="modal-cart-total" class="text-xl text-amber-400">Rp 0</strong>
       </div>
-
-      <button onclick="sendWhatsAppOrder()" class="w-full py-4 rounded-xl bg-green-600 hover:bg-green-500 font-bold">
-        <i class="fa-brands fa-whatsapp text-xl mr-2"></i>Kirim Pesanan via WhatsApp
+      <p class="text-xs text-gray-500">Harga sudah nett dan siap diproses sesuai pesanan Anda.</p>
+      <button onclick="startCheckout()" class="w-full py-4 rounded-xl bg-amber-600 hover:bg-amber-500 font-bold text-zinc-950">
+        Lanjut ke Checkout <i class="fa-solid fa-arrow-right ml-2"></i>
       </button>
     </div>
   </div>
 </div>
 
+<!-- CHECKOUT MODAL -->
+<div id="checkout-modal" class="hidden fixed inset-0 z-[55] bg-black/85 backdrop-blur-sm items-center justify-center p-3">
+  <div class="bg-zinc-900 border border-zinc-700 rounded-3xl w-full max-w-xl overflow-hidden flex flex-col max-h-[94vh]">
+    <div class="p-5 border-b border-zinc-800 flex justify-between items-center">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-amber-400">Tahap 2 dari 3</p>
+        <h3 class="text-lg font-bold">Checkout Pesanan</h3>
+      </div>
+      <button onclick="hideModal('checkout-modal')" class="text-2xl text-gray-400" aria-label="Tutup checkout">&times;</button>
+    </div>
+    <div class="p-5 overflow-y-auto space-y-4">
+      <div>
+        <p class="text-xs text-gray-400 mb-2 font-semibold">Menu yang dipesan</p>
+        <div id="checkout-summary" class="rounded-2xl bg-zinc-800 p-4 space-y-3"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div>
+          <label for="customer-name" class="block text-xs text-gray-400 mb-1">Nama pemesan *</label>
+          <input id="customer-name" type="text" maxlength="60" required placeholder="Masukkan nama" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl p-3 text-sm focus:outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label for="customer-phone" class="block text-xs text-gray-400 mb-1">Nomor HP / WhatsApp (opsional)</label>
+          <input id="customer-phone" type="tel" maxlength="20" placeholder="08xxxxxxxxxx" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl p-3 text-sm focus:outline-none focus:border-amber-500">
+        </div>
+      </div>
+      <div>
+        <label for="checkout-order-type" class="block text-xs text-gray-400 mb-1">Jenis layanan *</label>
+        <select id="checkout-order-type" onchange="setOrderTypeDetails()" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl p-3 text-sm">
+          <option value="Dine In">Dine In - Makan di tempat</option>
+          <option value="Pick Up">Pick Up - Ambil sendiri</option>
+          <option value="Take Away">Take Away - Dibungkus</option>
+        </select>
+      </div>
+      <div id="table-number-wrap">
+        <label for="table-number" class="block text-xs text-gray-400 mb-1">Nomor meja *</label>
+        <input id="table-number" type="text" maxlength="10" placeholder="Contoh: 05" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl p-3 text-sm focus:outline-none focus:border-amber-500">
+      </div>
+      <div>
+        <label for="order-note" class="block text-xs text-gray-400 mb-1">Catatan pesanan (opsional)</label>
+        <textarea id="order-note" rows="2" maxlength="250" placeholder="Contoh: tidak pedas, tanpa es..." class="w-full bg-zinc-800 border border-zinc-700 rounded-xl p-3 text-sm focus:outline-none focus:border-amber-500"></textarea>
+      </div>
+      <div>
+        <label for="payment-method" class="block text-xs text-gray-400 mb-1">Metode pembayaran *</label>
+        <select id="payment-method" onchange="updatePaymentMethodHint()" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl p-3 text-sm">
+          <option value="qris">QRIS (Bayar Online)</option>
+          <option value="cash">Tunai di Kasir</option>
+        </select>
+        <p id="payment-method-hint" class="text-xs text-gray-400 mt-2">Mendukung pembayaran QRIS melalui DANA, GoPay, OVO, ShopeePay, dan Mobile Banking.</p>
+      </div>
+      <div class="border-t border-zinc-800 pt-4 flex items-center justify-between">
+        <span class="text-gray-400">Total pembayaran</span>
+        <strong id="checkout-total" class="text-xl text-amber-400">Rp 0</strong>
+      </div>
+    </div>
+    <div class="p-5 border-t border-zinc-800 flex gap-3">
+      <button onclick="backToCart()" class="px-5 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-semibold">Kembali</button>
+      <button onclick="goToPayment()" class="flex-1 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-zinc-950 font-bold">Lanjut ke Pembayaran</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div id="payment-modal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm items-center justify-center p-3">
+  <div class="bg-zinc-900 border border-zinc-700 rounded-3xl w-full max-w-md overflow-hidden max-h-[94vh] flex flex-col">
+    <div class="p-5 border-b border-zinc-800 flex justify-between items-center shrink-0">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-amber-400">Tahap 3 dari 3</p>
+        <h3 class="text-lg font-bold">Pembayaran</h3>
+      </div>
+      <button onclick="hideModal('payment-modal')" class="text-2xl text-gray-400" aria-label="Tutup pembayaran">&times;</button>
+    </div>
+    <div class="p-6 space-y-4 overflow-y-auto">
+      <div class="text-center">
+        <p id="payment-method-title" class="text-gray-300">Pembayaran QRIS</p>
+        <p id="payment-amount" class="text-3xl font-extrabold text-amber-400 mt-2">Rp 0</p>
+      </div>
+      <div id="payment-instructions" class="rounded-2xl bg-zinc-800 p-5 text-center"></div>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+        <i class="fa-solid fa-circle-info mr-1"></i>
+        Pastikan nominal pembayaran sudah sesuai dengan total tagihan sebelum menekan tombol konfirmasi.
+      </div>
+      <button id="payment-action-button" onclick="completePaymentFlow()" class="w-full py-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-zinc-950 font-bold">Konfirmasi Pembayaran</button>
+      <button onclick="backToCheckout()" class="w-full py-2 text-sm text-gray-400 hover:text-white">Kembali ke checkout</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ZOOM QRIS -->
+<div id="qris-zoom-modal" onclick="closeQrisZoom()" class="hidden fixed inset-0 z-[75] bg-black/90 backdrop-blur-sm items-center justify-center p-4 cursor-zoom-out">
+  <div class="bg-white p-5 rounded-3xl max-w-sm w-full text-center shadow-2xl cursor-default" onclick="event.stopPropagation()">
+    <img id="qris-zoom-img" src="" alt="Perbesar QRIS" class="w-full rounded-2xl border border-zinc-200">
+    <p class="text-zinc-900 font-extrabold text-base mt-3">QRIS Warung Harry Bin Arba'i</p>
+    <p class="text-zinc-500 text-xs mt-1">Pindai kode QR menggunakan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking</p>
+    <button type="button" onclick="closeQrisZoom()" class="mt-4 w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold">
+      Tutup Perbesaran
+    </button>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div id="receipt-modal" class="hidden fixed inset-0 z-[65] bg-black/85 backdrop-blur-sm items-center justify-center p-3">
+  <div class="w-full max-w-md max-h-[94vh] overflow-y-auto">
+    <div id="receipt-print-area" class="bg-white text-zinc-900 rounded-2xl p-6 shadow-2xl">
+      <div class="text-center border-b border-dashed border-zinc-400 pb-4">
+        <div class="mx-auto w-12 h-12 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center text-xl font-extrabold">H</div>
+        <h2 class="font-extrabold text-xl mt-2">HARRY BIN ARBA'I</h2>
+        <p class="receipt-muted text-xs">Warung Outlet - Desa Melati II, Perbaungan</p>
+        <p class="receipt-muted text-xs">Struk Bukti Pesanan</p>
+      </div>
+      <div class="py-4 text-sm space-y-1 border-b border-dashed border-zinc-400">
+        <div class="flex justify-between gap-3"><span class="receipt-muted">No. Pesanan</span><strong id="receipt-order-number"></strong></div>
+        <div class="flex justify-between gap-3"><span class="receipt-muted">Tanggal</span><span id="receipt-date" class="text-right"></span></div>
+        <div class="flex justify-between gap-3"><span class="receipt-muted">Nama</span><span id="receipt-customer" class="text-right"></span></div>
+        <div class="flex justify-between gap-3"><span class="receipt-muted">Layanan</span><span id="receipt-service" class="text-right"></span></div>
+        <div id="receipt-table-row" class="hidden flex justify-between gap-3"><span class="receipt-muted">Nomor meja</span><span id="receipt-table"></span></div>
+      </div>
+      <div class="py-4 border-b border-dashed border-zinc-400">
+        <p class="font-bold text-sm mb-3">Rincian Pesanan</p>
+        <div id="receipt-items" class="space-y-2.5 text-sm"></div>
+      </div>
+      <div class="py-4 border-b border-dashed border-zinc-400 text-sm space-y-2">
+        <div class="flex justify-between"><span class="receipt-muted">Subtotal</span><span id="receipt-subtotal"></span></div>
+        <div class="flex justify-between font-extrabold text-base"><span>Total</span><span id="receipt-total"></span></div>
+        <div class="flex justify-between gap-3"><span class="receipt-muted">Metode bayar</span><span id="receipt-payment" class="text-right"></span></div>
+        <div class="flex justify-between gap-3"><span class="receipt-muted">Status</span><strong id="receipt-status" class="text-right"></strong></div>
+      </div>
+      <div id="receipt-note-wrap" class="py-3 text-xs border-b border-dashed border-zinc-400">
+        <span class="font-bold">Catatan: </span><span id="receipt-note"></span>
+      </div>
+      <div class="text-center pt-4">
+        <p class="font-bold">Terima kasih atas pesanan Anda!</p>
+        <p class="receipt-muted text-xs mt-1">Tunjukkan struk ini kepada kasir saat pengambilan atau penyajian pesanan.</p>
+      </div>
+    </div>
+    <div class="no-print flex gap-3 mt-4">
+      <button onclick="window.print()" class="flex-1 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-zinc-950 font-bold"><i class="fa-solid fa-print mr-2"></i>Cetak Struk</button>
+      <button onclick="startNewOrder()" class="flex-1 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-bold">Pesan Lagi</button>
+    </div>
+  </div>
+</div>
+
 <!-- TOAST -->
-<div id="toast" class="fixed top-24 right-4 z-[60] bg-green-600 text-white p-4 rounded-xl shadow-xl opacity-0 pointer-events-none transition-opacity">
+<div id="toast" class="fixed top-24 right-4 z-[80] bg-green-600 text-white p-4 rounded-xl shadow-xl opacity-0 pointer-events-none transition-opacity">
   <span id="toast-message">Menu ditambahkan!</span>
 </div>
 
 <script>
-const WA_NUMBER = "6282291441675";
+// Ganti "qris.jpeg" dengan nama file gambar QRIS resmi usaha Anda (contoh: "qris.jpeg" atau "qris.png")
+const QRIS_IMAGE_SRC = "qris.jpeg";
 
 const menuData = [
   {
@@ -400,6 +542,7 @@ const menuData = [
 ];
 
 let cart = [];
+let currentOrder = null;
 
 function formatRupiah(value) {
   return "Rp " + value.toLocaleString("id-ID");
@@ -502,6 +645,11 @@ function updateQuantity(id, change) {
   updateCartUI();
 }
 
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCartUI();
+}
+
 function updateCartUI() {
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -532,54 +680,67 @@ function updateCartUI() {
 
   cart.forEach(item => {
     const row = document.createElement("div");
-    row.className = "flex items-center justify-between gap-3 bg-zinc-800 p-3 rounded-xl";
+    row.className = "flex items-center gap-3 bg-zinc-800 border border-zinc-700/60 p-3 rounded-2xl";
+
+    const thumb = document.createElement("img");
+    thumb.src = item.image;
+    thumb.alt = item.name;
+    thumb.className = "w-16 h-16 rounded-xl object-cover bg-zinc-700 shrink-0";
 
     const info = document.createElement("div");
-    info.className = "min-w-0";
+    info.className = "flex-1 min-w-0";
 
     const name = document.createElement("p");
-    name.className = "font-bold text-sm";
+    name.className = "font-bold text-sm text-white truncate";
     name.textContent = item.name;
 
-    const price = document.createElement("p");
-    price.className = "text-amber-400 text-xs mt-1";
-    price.textContent = formatRupiah(item.price * item.quantity);
+    const unitPrice = document.createElement("p");
+    unitPrice.className = "text-amber-400 text-xs font-semibold mt-0.5";
+    unitPrice.textContent = `${formatRupiah(item.price)} / porsi`;
 
-    info.append(name, price);
+    const actionRow = document.createElement("div");
+    actionRow.className = "flex items-center justify-between gap-2 mt-2";
 
     const controls = document.createElement("div");
-    controls.className = "flex items-center gap-3";
+    controls.className = "inline-flex items-center bg-zinc-900 border border-zinc-700 rounded-lg overflow-hidden";
 
     const minus = document.createElement("button");
-    minus.className = "w-8 h-8 bg-zinc-700 rounded-lg font-bold";
+    minus.className = "w-7 h-7 hover:bg-zinc-700 font-bold text-sm";
     minus.textContent = "−";
     minus.setAttribute("aria-label", "Kurangi " + item.name);
     minus.addEventListener("click", () => updateQuantity(item.id, -1));
 
     const qty = document.createElement("span");
-    qty.className = "font-bold";
+    qty.className = "px-2.5 font-bold text-xs";
     qty.textContent = item.quantity;
 
     const plus = document.createElement("button");
-    plus.className = "w-8 h-8 bg-amber-600 rounded-lg font-bold";
+    plus.className = "w-7 h-7 bg-amber-600 hover:bg-amber-500 text-zinc-950 font-bold text-sm";
     plus.textContent = "+";
     plus.setAttribute("aria-label", "Tambah " + item.name);
     plus.addEventListener("click", () => updateQuantity(item.id, 1));
 
     controls.append(minus, qty, plus);
-    row.append(info, controls);
+
+    const rightBox = document.createElement("div");
+    rightBox.className = "flex items-center gap-3";
+
+    const subtotal = document.createElement("span");
+    subtotal.className = "text-xs font-bold text-gray-200";
+    subtotal.textContent = formatRupiah(item.price * item.quantity);
+
+    const removeBtn = document.createElement("button");
+    removeBtn.className = "text-xs text-red-400 hover:text-red-300 font-semibold";
+    removeBtn.textContent = "Hapus";
+    removeBtn.setAttribute("aria-label", "Hapus " + item.name);
+    removeBtn.addEventListener("click", () => removeFromCart(item.id));
+
+    rightBox.append(subtotal, removeBtn);
+    actionRow.append(controls, rightBox);
+    info.append(name, unitPrice, actionRow);
+    row.append(thumb, info);
     container.appendChild(row);
   });
-}
-
-function toggleCartModal() {
-  const modal = document.getElementById("cart-modal");
-  const isHidden = modal.classList.contains("hidden");
-
-  modal.classList.toggle("hidden", !isHidden);
-  modal.classList.toggle("flex", isHidden);
-
-  if (isHidden) updateCartUI();
 }
 
 function toggleMobileMenu() {
@@ -605,59 +766,322 @@ function showToast(message) {
   }, 2500);
 }
 
-function pesanWhatsAppLangsung() {
-  const message = "Halo Warung Outlet Harry Bin Arba'i, saya ingin bertanya tentang menu dan pesanan.";
-  window.open(
-    "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message),
-    "_blank",
-    "noopener,noreferrer"
-  );
+function showModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
 }
 
-function sendWhatsAppOrder() {
+function hideModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
+function getCartTotal() {
+  return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
+
+function toggleCartModal() {
+  const modal = document.getElementById("cart-modal");
+  if (modal.classList.contains("hidden")) {
+    updateCartUI();
+    showModal("cart-modal");
+  } else {
+    hideModal("cart-modal");
+  }
+}
+
+function renderCheckoutSummary() {
+  const summary = document.getElementById("checkout-summary");
+  summary.innerHTML = "";
+
+  cart.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "flex items-center justify-between gap-3 text-sm";
+
+    const leftWrap = document.createElement("div");
+    leftWrap.className = "flex items-center gap-3 min-w-0";
+
+    const thumb = document.createElement("img");
+    thumb.src = item.image;
+    thumb.alt = item.name;
+    thumb.className = "w-12 h-12 rounded-xl object-cover bg-zinc-700 shrink-0";
+
+    const textWrap = document.createElement("div");
+    textWrap.className = "min-w-0";
+
+    const title = document.createElement("p");
+    title.className = "font-semibold text-gray-100 truncate";
+    title.textContent = item.name;
+
+    const meta = document.createElement("p");
+    meta.className = "text-xs text-gray-400";
+    meta.textContent = `${item.quantity} × ${formatRupiah(item.price)}`;
+
+    textWrap.append(title, meta);
+    leftWrap.append(thumb, textWrap);
+
+    const amount = document.createElement("strong");
+    amount.className = "text-amber-400 whitespace-nowrap";
+    amount.textContent = formatRupiah(item.price * item.quantity);
+
+    row.append(leftWrap, amount);
+    summary.appendChild(row);
+  });
+
+  document.getElementById("checkout-total").textContent = formatRupiah(getCartTotal());
+}
+
+function startCheckout() {
   if (cart.length === 0) {
     alert("Keranjang masih kosong. Silakan pilih menu terlebih dahulu.");
     return;
   }
 
-  const name = document.getElementById("order-name").value.trim() || "Pelanggan";
-  const type = document.getElementById("order-type").value;
-  const note = document.getElementById("order-note").value.trim();
-
-  let message = "Halo Warung Outlet Harry Bin Arba'i, saya ingin memesan:\n\n";
-  message += "Nama Pemesan: " + name + "\n";
-  message += "Jenis Layanan: " + type + "\n\n";
-  message += "Rincian Pesanan:\n";
-
-  cart.forEach(item => {
-    message += "- " + item.name + " x" + item.quantity
-      + " = " + formatRupiah(item.price * item.quantity) + "\n";
-  });
-
-  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  message += "\nTotal Pembayaran: " + formatRupiah(total) + "\n";
-
-  if (note) message += "Catatan: " + note + "\n";
-
-  message += "\nMohon konfirmasi ketersediaan dan total pesanan. Terima kasih!";
-
-  const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
-  window.open(url, "_blank", "noopener,noreferrer");
+  renderCheckoutSummary();
+  hideModal("cart-modal");
+  setOrderTypeDetails();
+  updatePaymentMethodHint();
+  showModal("checkout-modal");
 }
 
-document.getElementById("cart-modal").addEventListener("click", function(event) {
-  if (event.target === this) toggleCartModal();
+function backToCart() {
+  hideModal("checkout-modal");
+  showModal("cart-modal");
+}
+
+function setOrderTypeDetails() {
+  const service = document.getElementById("checkout-order-type").value;
+  const tableWrap = document.getElementById("table-number-wrap");
+  const tableInput = document.getElementById("table-number");
+  const needsTable = service === "Dine In";
+
+  tableWrap.classList.toggle("hidden", !needsTable);
+  tableInput.required = needsTable;
+  if (!needsTable) tableInput.value = "";
+}
+
+function updatePaymentMethodHint() {
+  const method = document.getElementById("payment-method").value;
+  const hint = document.getElementById("payment-method-hint");
+  const hints = {
+    qris: "Scan kode QRIS untuk membayar langsung via DANA, GoPay, OVO, ShopeePay, atau Mobile Banking.",
+    cash: "Pesanan langsung diproses, pembayaran dilakukan secara tunai di kasir outlet."
+  };
+  hint.textContent = hints[method] || "";
+}
+
+function goToPayment() {
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const service = document.getElementById("checkout-order-type").value;
+  const tableNumber = document.getElementById("table-number").value.trim();
+  const note = document.getElementById("order-note").value.trim();
+  const method = document.getElementById("payment-method").value;
+
+  if (!name) {
+    alert("Nama pemesan wajib diisi.");
+    document.getElementById("customer-name").focus();
+    return;
+  }
+
+  if (service === "Dine In" && !tableNumber) {
+    alert("Nomor meja wajib diisi untuk layanan Dine In.");
+    document.getElementById("table-number").focus();
+    return;
+  }
+
+  if (cart.length === 0) {
+    alert("Keranjang kosong. Silakan pilih menu kembali.");
+    hideModal("checkout-modal");
+    return;
+  }
+
+  const methodNames = {
+    qris: "QRIS (Bayar Online)",
+    cash: "Tunai di Kasir"
+  };
+
+  currentOrder = {
+    orderNumber: "HBA-" + Date.now().toString().slice(-8),
+    createdAt: new Date(),
+    customerName: name,
+    phone,
+    service,
+    tableNumber: service === "Dine In" ? tableNumber : "",
+    note,
+    paymentMethod: method,
+    paymentLabel: methodNames[method],
+    items: cart.map(item => ({
+      id: item.id,
+      name: item.name,
+      price: item.price,
+      quantity: item.quantity,
+      image: item.image
+    })),
+    total: getCartTotal()
+  };
+
+  updatePaymentScreen();
+  hideModal("checkout-modal");
+  showModal("payment-modal");
+}
+
+function openQrisZoom(src) {
+  document.getElementById("qris-zoom-img").src = src;
+  showModal("qris-zoom-modal");
+}
+
+function closeQrisZoom() {
+  hideModal("qris-zoom-modal");
+}
+
+function updatePaymentScreen() {
+  const order = currentOrder;
+  if (!order) return;
+
+  document.getElementById("payment-amount").textContent = formatRupiah(order.total);
+  document.getElementById("payment-method-title").textContent = order.paymentLabel;
+
+  const instructions = document.getElementById("payment-instructions");
+  const action = document.getElementById("payment-action-button");
+
+  if (order.paymentMethod === "qris") {
+    instructions.innerHTML = `
+      <div class="bg-white p-3 rounded-2xl inline-block mx-auto shadow-lg">
+        <img
+          src="${QRIS_IMAGE_SRC}"
+          alt="QRIS Warung Harry Bin Arba'i"
+          onclick="openQrisZoom(this.src)"
+          title="Klik untuk memperbesar QRIS"
+          class="w-52 max-w-full mx-auto rounded-xl cursor-zoom-in"
+          onerror="this.onerror=null;this.parentElement.innerHTML='<div class='p-4 text-zinc-800 text-xs font-semibold'><i class='fa-solid fa-qrcode text-4xl text-amber-600 mb-2 block'></i>File <b>${QRIS_IMAGE_SRC}</b> belum ditemukan di folder yang sama dengan file HTML ini.</div>';"
+        >
+      </div>
+      <p class="font-bold mt-3 text-white">QRIS WARUNG HARRY BIN ARBA'I</p>
+      <p class="text-xs text-amber-300 mt-1"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Klik gambar QRIS untuk memperbesar</p>
+      <p class="text-xs text-gray-400 mt-2">Silakan pindai kode QRIS di atas menggunakan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking Anda sesuai total pembayaran.</p>
+      <p class="text-sm mt-3">Total: <strong class="text-amber-400">${formatRupiah(order.total)}</strong></p>`;
+    action.textContent = "Saya Sudah Bayar via QRIS";
+  } else {
+    instructions.innerHTML = `
+      <i class="fa-solid fa-money-bill-wave text-4xl text-amber-400"></i>
+      <p class="font-bold mt-3 text-white">Bayar di Kasir</p>
+      <p class="text-xs text-gray-400 mt-2">Tunjukkan nomor pesanan kepada kasir dan lakukan pembayaran langsung di outlet.</p>
+      <p class="text-sm mt-3">Total: <strong class="text-amber-400">${formatRupiah(order.total)}</strong></p>`;
+    action.textContent = "Konfirmasi Pesanan";
+  }
+}
+
+function completePaymentFlow() {
+  if (!currentOrder) return;
+
+  if (currentOrder.paymentMethod === "cash") {
+    currentOrder.paymentStatus = "BAYAR DI KASIR";
+    currentOrder.paymentTime = null;
+  } else {
+    currentOrder.paymentStatus = "LUNAS";
+    currentOrder.paymentTime = new Date();
+  }
+
+  renderReceipt(currentOrder);
+  hideModal("payment-modal");
+  showModal("receipt-modal");
+  showToast("Pesanan berhasil dikonfirmasi. Struk sudah tersedia.");
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function renderReceipt(order) {
+  const dateText = order.createdAt.toLocaleString("id-ID", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+
+  document.getElementById("receipt-order-number").textContent = order.orderNumber;
+  document.getElementById("receipt-date").textContent = dateText;
+  document.getElementById("receipt-customer").textContent = order.customerName;
+  document.getElementById("receipt-service").textContent = order.service;
+  document.getElementById("receipt-subtotal").textContent = formatRupiah(order.total);
+  document.getElementById("receipt-total").textContent = formatRupiah(order.total);
+  document.getElementById("receipt-payment").textContent = order.paymentLabel;
+  document.getElementById("receipt-status").textContent = order.paymentStatus;
+
+  const tableRow = document.getElementById("receipt-table-row");
+  tableRow.classList.toggle("hidden", !order.tableNumber);
+  document.getElementById("receipt-table").textContent = order.tableNumber || "";
+
+  const itemsContainer = document.getElementById("receipt-items");
+  itemsContainer.innerHTML = order.items.map(item => `
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="receipt-thumb w-10 h-10 rounded-lg object-cover bg-zinc-200 shrink-0">
+        <div class="min-w-0">
+          <p class="font-medium truncate">${escapeHtml(item.name)}</p>
+          <p class="receipt-muted text-xs">${item.quantity} × ${formatRupiah(item.price)}</p>
+        </div>
+      </div>
+      <strong class="whitespace-nowrap">${formatRupiah(item.price * item.quantity)}</strong>
+    </div>`).join("");
+
+  const noteWrap = document.getElementById("receipt-note-wrap");
+  noteWrap.classList.toggle("hidden", !order.note);
+  document.getElementById("receipt-note").textContent = order.note || "";
+}
+
+function backToCheckout() {
+  hideModal("payment-modal");
+  showModal("checkout-modal");
+}
+
+function startNewOrder() {
+  cart = [];
+  currentOrder = null;
+  document.getElementById("customer-name").value = "";
+  document.getElementById("customer-phone").value = "";
+  document.getElementById("checkout-order-type").value = "Dine In";
+  document.getElementById("table-number").value = "";
+  document.getElementById("order-note").value = "";
+  document.getElementById("payment-method").value = "qris";
+  setOrderTypeDetails();
+  updatePaymentMethodHint();
+  ["qris-zoom-modal", "receipt-modal", "payment-modal", "checkout-modal", "cart-modal"].forEach(hideModal);
+  updateCartUI();
+  document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+}
+
+["cart-modal", "checkout-modal", "payment-modal", "receipt-modal"].forEach(modalId => {
+  document.getElementById(modalId).addEventListener("click", function(event) {
+    if (event.target === this && modalId !== "receipt-modal") hideModal(modalId);
+  });
 });
 
 document.addEventListener("keydown", function(event) {
   if (event.key === "Escape") {
-    const modal = document.getElementById("cart-modal");
-    if (!modal.classList.contains("hidden")) toggleCartModal();
+    ["qris-zoom-modal", "receipt-modal", "payment-modal", "checkout-modal", "cart-modal"].some(id => {
+      const modal = document.getElementById(id);
+      if (!modal.classList.contains("hidden")) {
+        hideModal(id);
+        return true;
+      }
+      return false;
+    });
   }
 });
 
 renderMenu();
 updateCartUI();
+setOrderTypeDetails();
+updatePaymentMethodHint();
 </script>
 
 </body>
